@@ -4561,10 +4561,15 @@ ${l.nouveaux.length ? `<p class="alerte grave">Échecs nouveaux : ${echapper(l.n
     panneau.querySelector("h2")?.focus({ preventScroll: true });
   }
   var poserFocus = (s) => document.querySelector(s)?.focus({ preventScroll: true });
-  function telecharger(nom, contenu, type) {
-    const u = URL.createObjectURL(new Blob([type === "text/html" ? traduireDocument(contenu) : contenu], { type })), a = document.createElement("a");
+  function telecharger(fichier2, brut, type) {
+    const nom = traduireNom(fichier2), contenu = type === "text/html" ? traduireDocument(brut) : brut, hote = globalThis.enregistrerHote;
+    if (hote) {
+      void hote(nom, contenu).catch(() => void 0);
+      return;
+    }
+    const u = URL.createObjectURL(new Blob([contenu], { type })), a = document.createElement("a");
     a.href = u;
-    a.download = traduireNom(nom);
+    a.download = nom;
     document.body.append(a);
     a.click();
     a.remove();

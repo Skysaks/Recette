@@ -52,9 +52,12 @@ function aller(o: Onglet): void {
 const poserFocus = (s: string) => document.querySelector<HTMLElement>(s)?.focus({ preventScroll: true });
 
 /* ---------- Fichiers ---------- */
-function telecharger(nom: string, contenu: string, type: string): void {
-  const u = URL.createObjectURL(new Blob([type === "text/html" ? traduireDocument(contenu) : contenu], { type })), a = document.createElement("a");
-  a.href = u; a.download = traduireNom(nom);
+type Hote = { /** Un hébergeur qui bloque les téléchargements ordinaires peut fournir le sien. */ enregistrerHote?: (nom: string, contenu: string) => Promise<void> };
+function telecharger(fichier: string, brut: string, type: string): void {
+  const nom = traduireNom(fichier), contenu = type === "text/html" ? traduireDocument(brut) : brut, hote = (globalThis as Hote).enregistrerHote;
+  if (hote) { void hote(nom, contenu).catch(() => undefined); return; }
+  const u = URL.createObjectURL(new Blob([contenu], { type })), a = document.createElement("a");
+  a.href = u; a.download = nom;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(u), 10_000);
 }
