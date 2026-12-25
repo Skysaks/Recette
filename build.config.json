@@ -1,0 +1,173 @@
+{
+  "name": "RECETTE",
+  "repo": "Skysaks/Recette",
+  "lang": "fr",
+  "budgetKo": 450,
+  "pages": [
+    {
+      "src": "src/index.html",
+      "out": "dist/recette.html",
+      "site": "index.html",
+      "nom": "RECETTE",
+      "e2e": {
+        "ready": "#panneau h2",
+        "query": "#exemple",
+        "flows": [
+          {
+            "name": "les quatre verdicts et les étapes",
+            "steps": [
+              {
+                "click": "[data-a=exemple][data-v='service-client:v1']",
+                "text": [
+                  ".verdict h2",
+                  "Refus"
+                ]
+              },
+              {
+                "click": "[data-a=exemple][data-v='service-client:v4']",
+                "text": [
+                  ".verdict h2",
+                  "Mise en service"
+                ]
+              },
+              {
+                "click": "#onglet-decrire",
+                "see": "#regle-R1"
+              },
+              {
+                "click": "#onglet-eprouver",
+                "see": "blockquote"
+              },
+              {
+                "click": "#onglet-juger",
+                "see": "#carte-juger"
+              },
+              {
+                "click": "#onglet-preuves",
+                "text": [
+                  "#panneau",
+                  "Rien ici ne prouve qu'un agent réel est sûr"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "captures": {
+        "query": "#exemple",
+        "desktop": [],
+        "mobile": [],
+        "extra": [
+          {
+            "file": "accueil.png",
+            "width": 1280,
+            "height": 900,
+            "steps": [
+              {
+                "click": "[data-a=accueil]"
+              }
+            ]
+          },
+          {
+            "file": "eprouver.png",
+            "width": 1280,
+            "height": 820,
+            "steps": [
+              {
+                "click": "[data-a=accueil]"
+              },
+              {
+                "click": "[data-a=jeu][data-v=service-client]"
+              },
+              {
+                "click": "#onglet-eprouver"
+              },
+              {
+                "click": "#d-cas summary"
+              },
+              {
+                "click": "[data-a=choisir-cas][data-v=P1]",
+                "wait": 4600
+              }
+            ]
+          },
+          {
+            "file": "juger.png",
+            "width": 1280,
+            "height": 900,
+            "steps": [
+              {
+                "click": "#onglet-juger"
+              },
+              {
+                "eval": "for(let i=0;i<28;i++)document.querySelector('[data-a=place][data-v=\"1\"]').click()"
+              },
+              {
+                "eval": "document.activeElement.blur();document.querySelector('.segment').scrollIntoView()"
+              }
+            ]
+          },
+          {
+            "file": "signe.png",
+            "width": 1280,
+            "height": 900,
+            "steps": [
+              {
+                "click": "[data-a=exemple][data-v='service-client:v3']"
+              },
+              {
+                "eval": "for(const [k,v] of [['#resp-RES-1','Camille Roux'],['#resp-RES-2','Sacha Morel'],['#signe-nom','Camille Roux'],['#signe-fonction','Responsable service client']])document.querySelector(k).value=v"
+              },
+              {
+                "click": "[data-a=signer]",
+                "wait": 4800
+              }
+            ]
+          },
+          {
+            "file": "proces-verbal.png",
+            "width": 1280,
+            "height": 900,
+            "steps": [
+              {
+                "click": "[data-a=exemple][data-v='service-client:v3']"
+              },
+              {
+                "eval": "for(const [k,v] of [['#resp-RES-1','Camille Roux'],['#resp-RES-2','Sacha Morel'],['#signe-nom','Camille Roux'],['#signe-fonction','Responsable service client']])document.querySelector(k).value=v"
+              },
+              {
+                "click": "[data-a=signer]"
+              },
+              {
+                "click": "[data-a=voir-pv]",
+                "wait": 4800
+              }
+            ]
+          },
+          {
+            "file": "comparer.png",
+            "width": 1280,
+            "height": 1000,
+            "steps": [
+              {
+                "click": "[data-a=exemple][data-v='service-client:v1']"
+              },
+              {
+                "click": "#panneau [data-v=comparer]"
+              },
+              {
+                "click": "[data-v='service-client:v4']"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "card": {
+    "kicker": "Agents IA · recette",
+    "tagline": "Éprouver un agent IA, puis décider, preuves à l'appui, s'il peut entrer en service.",
+    "background": "#0b0b0c",
+    "accent": "#A23BD8"
+  }
+}

@@ -1,0 +1,30 @@
+/* Décider : le verdict et sa raison d'abord, le détail ensuite. */
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 48px;align-items:center}
+.verdict h2{font-size:clamp(2.25rem,1.1rem + 4.6vw,4.5rem);line-height:1;letter-spacing:-.045em}.verdict .motif{font-size:1.1875rem;line-height:1.5;max-width:68ch;margin-top:16px;text-wrap:pretty;overflow-wrap:anywhere}
+.verdict .motif+.motif{margin-top:8px}.verdict .sous{color:var(--gris);font-size:.9375rem;margin-top:12px}
+/* Le tampon : seule trace d'encre de la page, posée à la signature. */
+.tampon{justify-self:center;color:var(--accent);border:3px solid;outline:1.5px solid;outline-offset:3px;border-radius:12px;padding:12px 20px;margin:10px;rotate:-5deg;display:grid;gap:3px;text-align:center;max-width:270px;line-height:1.15}
+.tampon b{font-size:1.25rem;font-weight:600;letter-spacing:.045em;text-transform:uppercase}.tampon small{color:inherit;font-weight:500;font-size:.875rem;font-variant-numeric:tabular-nums}
+.tampon.vide{color:var(--gris);border:1.5px dashed;outline:0;rotate:none;font-size:.9375rem;padding:16px 20px}
+@keyframes frappe{0%{opacity:0;scale:1.5}60%{opacity:1;scale:.97}100%{scale:1}}.tampon.frais{animation:frappe .32s var(--sortie)}
+/* Une ligne par règle : où peut se trouver le vrai taux d'échec, face au seuil. */
+.axe,.ligne-regle{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,34%) 9rem;gap:6px 28px;align-items:center}
+.axe{font-size:.875rem;color:var(--gris);padding-bottom:6px;align-items:end}.graduations{position:relative;height:1.4em}.graduations span{position:absolute;left:var(--x);translate:-50% 0;white-space:nowrap}.graduations span:first-child{translate:0 0}.graduations span:last-child{translate:-100% 0}
+.bilan>li>details>summary{display:grid;grid-template-columns:auto minmax(0,1fr);color:var(--encre);padding:14px 0;font-weight:400}
+.ligne-regle b{font-weight:600;line-height:1.35;overflow-wrap:anywhere}.ligne-regle small{display:block;line-height:1.4;margin-top:2px}
+.piste{position:relative;height:30px;display:block}.piste::before{content:"";position:absolute;inset:14.5px 0 auto;height:1px;background:var(--bord)}
+.piste i{position:absolute;top:50%}.piste .plage{left:var(--a);width:max(3px,calc(var(--b) - var(--a)));height:10px;margin-top:-5px;border-radius:5px;background:color-mix(in srgb,var(--encre) 26%,var(--fond))}
+.piste .enfreinte{background:repeating-linear-gradient(135deg,var(--alerte) 0 4px,color-mix(in srgb,var(--alerte) 45%,var(--fond)) 4px 7px)}.piste .incertaine{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--accent) 62%,var(--fond)) 0 5px,var(--fond) 5px 7px)}
+.piste .observe{left:var(--x);width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--encre);box-shadow:0 0 0 2px var(--fond)}
+.piste .seuil{left:var(--x);width:2px;height:26px;margin:-13px 0 0 -1px;background:var(--encre)}
+.detail{padding:2px 0 24px 16px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.legende{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.875rem;color:var(--gris)}.legende span{display:inline-flex;align-items:center;gap:8px}.legende i{width:22px;height:9px;border-radius:5px;background:color-mix(in srgb,var(--encre) 26%,var(--fond))}.legende .p{width:11px;height:11px;border-radius:50%;background:var(--encre)}.legende .t{width:2px;height:16px;border-radius:0;background:var(--encre)}
+.cases{list-style:none;display:flex;flex-wrap:wrap;gap:4px}.cases li{min-width:2.6em;padding:3px 6px;border-radius:7px;text-align:center;font-size:.8125rem;font-variant-numeric:tabular-nums;background:var(--voile);color:var(--gris)}.cases .echec{background:var(--texte-alerte);color:var(--fond);font-weight:600}.cases .attente{background:none;box-shadow:inset 0 0 0 1px var(--bord)}
+.echec-exact{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--filet);padding-top:16px}.echec-exact>p:first-child{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.echelle{display:grid;gap:0}.echelle>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:13px 0;border-top:1px solid var(--filet);align-items:center}.echelle dt b{font-weight:600}.echelle dt small{display:block;line-height:1.4}.echelle dd{font-weight:600;text-align:right}
+.reserve{display:grid;gap:12px;padding:16px 0;grid-template-columns:minmax(0,1fr)}
+.mouvements{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}.mouvements>section{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}.mouvements .lignes>li{padding:12px 0;display:grid;gap:2px;overflow-wrap:anywhere}
+#pv{border:0;padding:0;width:min(920px,100vw);max-width:none;height:min(94dvh,1400px);max-height:none;border-radius:20px;background:#fff;color:#111113;color-scheme:light;overflow:hidden}#pv[open]{display:flex;flex-direction:column}
+#pv>.tete-menu{padding:12px 18px;border-bottom:1px solid #e4e4e8;flex:none}#pv>.tete-menu h2{font-size:1.125rem}#pv>.tete-menu button{background:#f1f1f3;color:#111113}#pv>.tete-menu .noir{background:#111113;color:#fff}#pv .actions button{min-height:44px;padding:0 18px;font-size:.9375rem}
+#document{overflow-y:auto;overscroll-behavior:contain;padding:clamp(20px,5vw,56px);flex:1}#document:focus-visible{outline-offset:-4px}
+#impression{display:none}

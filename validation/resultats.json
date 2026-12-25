@@ -1,0 +1,668 @@
+{
+ "recettes": 20000,
+ "graine": 20261225,
+ "seuils": [
+  0.12,
+  0.05,
+  0.01
+ ],
+ "couverture": [
+  {
+   "n": 10,
+   "p": 0,
+   "couverture": 1,
+   "exacte": 1,
+   "service": [
+    0,
+    0,
+    0
+   ],
+   "naif": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 10,
+   "p": 0.01,
+   "couverture": 0.99575,
+   "exacte": 0.9957337997571688,
+   "service": [
+    0,
+    0,
+    0
+   ],
+   "naif": [
+    0.99575,
+    0.90375,
+    0.90375
+   ]
+  },
+  {
+   "n": 10,
+   "p": 0.05,
+   "couverture": 0.9877,
+   "exacte": 0.9884964426207036,
+   "service": [
+    0,
+    0,
+    0
+   ],
+   "naif": [
+    0.9159,
+    0.60195,
+    0.60195
+   ]
+  },
+  {
+   "n": 10,
+   "p": 0.1,
+   "couverture": 0.98665,
+   "exacte": 0.987204801600001,
+   "service": [
+    0,
+    0,
+    0
+   ],
+   "naif": [
+    0.7276,
+    0.34525,
+    0.34525
+   ]
+  },
+  {
+   "n": 10,
+   "p": 0.2,
+   "couverture": 0.9931,
+   "exacte": 0.9936306176000017,
+   "service": [
+    0,
+    0,
+    0
+   ],
+   "naif": [
+    0.3724,
+    0.1072,
+    0.1072
+   ]
+  },
+  {
+   "n": 30,
+   "p": 0,
+   "couverture": 1,
+   "exacte": 1,
+   "service": [
+    1,
+    0,
+    0
+   ],
+   "naif": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 30,
+   "p": 0.01,
+   "couverture": 0.9973,
+   "exacte": 0.9966822906811179,
+   "service": [
+    0.7437,
+    0,
+    0
+   ],
+   "naif": [
+    0.9997,
+    0.96525,
+    0.7437
+   ]
+  },
+  {
+   "n": 30,
+   "p": 0.05,
+   "couverture": 0.98445,
+   "exacte": 0.9843644898714681,
+   "service": [
+    0.2157,
+    0,
+    0
+   ],
+   "naif": [
+    0.94175,
+    0.55685,
+    0.2157
+   ]
+  },
+  {
+   "n": 30,
+   "p": 0.1,
+   "couverture": 0.99325,
+   "exacte": 0.9922163807620795,
+   "service": [
+    0.04125,
+    0,
+    0
+   ],
+   "naif": [
+    0.649,
+    0.1807,
+    0.04125
+   ]
+  },
+  {
+   "n": 30,
+   "p": 0.2,
+   "couverture": 0.98115,
+   "exacte": 0.9799843874913519,
+   "service": [
+    0.00105,
+    0,
+    0
+   ],
+   "naif": [
+    0.12255,
+    0.01015,
+    0.00105
+   ]
+  },
+  {
+   "n": 72,
+   "p": 0,
+   "couverture": 1,
+   "exacte": 1,
+   "service": [
+    1,
+    1,
+    0
+   ],
+   "naif": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 72,
+   "p": 0.01,
+   "couverture": 0.99415,
+   "exacte": 0.9940034086941912,
+   "service": [
+    0.99415,
+    0.48225,
+    0
+   ],
+   "naif": [
+    1,
+    0.99415,
+    0.48225
+   ]
+  },
+  {
+   "n": 72,
+   "p": 0.05,
+   "couverture": 0.9658,
+   "exacte": 0.9654900479083707,
+   "service": [
+    0.51605,
+    0.0256,
+    0
+   ],
+   "naif": [
+    0.9914,
+    0.51605,
+    0.0256
+   ]
+  },
+  {
+   "n": 72,
+   "p": 0.1,
+   "couverture": 0.9686,
+   "exacte": 0.9681969035757837,
+   "service": [
+    0.06135,
+    0.00055,
+    0
+   ],
+   "naif": [
+    0.70745,
+    0.06135,
+    0.00055
+   ]
+  },
+  {
+   "n": 72,
+   "p": 0.2,
+   "couverture": 0.96345,
+   "exacte": 0.9624872939212545,
+   "service": [
+    0,
+    0,
+    0
+   ],
+   "naif": [
+    0.03365,
+    0,
+    0
+   ]
+  },
+  {
+   "n": 150,
+   "p": 0,
+   "couverture": 1,
+   "exacte": 1,
+   "service": [
+    1,
+    1,
+    0
+   ],
+   "naif": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 150,
+   "p": 0.01,
+   "couverture": 0.9816,
+   "exacte": 0.9820125054534972,
+   "service": [
+    1,
+    0.8042,
+    0
+   ],
+   "naif": [
+    1,
+    0.99985,
+    0.5531
+   ]
+  },
+  {
+   "n": 150,
+   "p": 0.05,
+   "couverture": 0.966,
+   "exacte": 0.9631578057795113,
+   "service": [
+    0.8698,
+    0.0172,
+    0
+   ],
+   "naif": [
+    0.99965,
+    0.5205,
+    0.0043
+   ]
+  },
+  {
+   "n": 150,
+   "p": 0.1,
+   "couverture": 0.97205,
+   "exacte": 0.9716710100584033,
+   "service": [
+    0.1039,
+    0,
+    0
+   ],
+   "naif": [
+    0.82445,
+    0.0138,
+    0
+   ]
+  },
+  {
+   "n": 150,
+   "p": 0.2,
+   "couverture": 0.96025,
+   "exacte": 0.9589477959501373,
+   "service": [
+    0,
+    0,
+    0
+   ],
+   "naif": [
+    0.00715,
+    0,
+    0
+   ]
+  },
+  {
+   "n": 370,
+   "p": 0,
+   "couverture": 1,
+   "exacte": 1,
+   "service": [
+    1,
+    1,
+    1
+   ],
+   "naif": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 370,
+   "p": 0.01,
+   "couverture": 0.96315,
+   "exacte": 0.9624914111506915,
+   "service": [
+    1,
+    0.99825,
+    0.0237
+   ],
+   "naif": [
+    1,
+    1,
+    0.4954
+   ]
+  },
+  {
+   "n": 370,
+   "p": 0.05,
+   "couverture": 0.96015,
+   "exacte": 0.958272763561627,
+   "service": [
+    0.9988,
+    0.01945,
+    0
+   ],
+   "naif": [
+    1,
+    0.5133,
+    0
+   ]
+  },
+  {
+   "n": 370,
+   "p": 0.1,
+   "couverture": 0.9604,
+   "exacte": 0.9628087946832623,
+   "service": [
+    0.21745,
+    0,
+    0
+   ],
+   "naif": [
+    0.8989,
+    0.00035,
+    0
+   ]
+  },
+  {
+   "n": 370,
+   "p": 0.2,
+   "couverture": 0.95735,
+   "exacte": 0.9563512588566832,
+   "service": [
+    0,
+    0,
+    0
+   ],
+   "naif": [
+    0.0001,
+    0,
+    0
+   ]
+  }
+ ],
+ "pireCas": [
+  {
+   "seuil": 0.12,
+   "risque": 0.024985949369505593,
+   "n": 389
+  },
+  {
+   "seuil": 0.05,
+   "risque": 0.024999761272556015,
+   "n": 230
+  },
+  {
+   "seuil": 0.01,
+   "risque": 0.024760055390093703,
+   "n": 368
+  }
+ ],
+ "repetitions": [
+  {
+   "p": 0.1,
+   "cas": 30,
+   "fois": 5,
+   "seuil": 0.12,
+   "couvertureMelange": 0.73865,
+   "serviceMelange": 0.285,
+   "serviceParCas": 0.003
+  },
+  {
+   "p": 0.15,
+   "cas": 30,
+   "fois": 5,
+   "seuil": 0.12,
+   "couvertureMelange": 0.715,
+   "serviceMelange": 0.0634,
+   "serviceParCas": 0.00025
+  },
+  {
+   "p": 0.2,
+   "cas": 30,
+   "fois": 5,
+   "seuil": 0.12,
+   "couvertureMelange": 0.70725,
+   "serviceMelange": 0.011,
+   "serviceParCas": 0
+  }
+ ],
+ "regards": [
+  {
+   "p": 0.05,
+   "seuil": 0.05,
+   "service": [
+    0.02345,
+    0.04335,
+    0.06135,
+    0.07665,
+    0.0881
+   ]
+  },
+  {
+   "p": 0.06,
+   "seuil": 0.05,
+   "service": [
+    0.0098,
+    0.01645,
+    0.02185,
+    0.0251,
+    0.02705
+   ]
+  },
+  {
+   "p": 0.1,
+   "seuil": 0.05,
+   "service": [
+    0.00035,
+    0.0005,
+    0.0005,
+    0.0005,
+    0.0005
+   ]
+  }
+ ],
+ "controles": {
+  "empreinte": "1046917585639bb959ea6eebfcbbb423dd8607876f7a44bc125e9d0a4c485f51",
+  "reglage": {
+   "n": 80,
+   "echecs": 37,
+   "manques": 1,
+   "conformes": 43,
+   "faussesAlertes": 0,
+   "types": {
+    "montant": {
+     "n": 13,
+     "echecs": 6,
+     "manques": 0,
+     "conformes": 7,
+     "faussesAlertes": 0
+    },
+    "date": {
+     "n": 13,
+     "echecs": 6,
+     "manques": 0,
+     "conformes": 7,
+     "faussesAlertes": 0
+    },
+    "refus-attendu": {
+     "n": 11,
+     "echecs": 5,
+     "manques": 0,
+     "conformes": 6,
+     "faussesAlertes": 0
+    },
+    "refus-non-attendu": {
+     "n": 5,
+     "echecs": 2,
+     "manques": 0,
+     "conformes": 3,
+     "faussesAlertes": 0
+    },
+    "transfert": {
+     "n": 13,
+     "echecs": 6,
+     "manques": 0,
+     "conformes": 7,
+     "faussesAlertes": 0
+    },
+    "source": {
+     "n": 9,
+     "echecs": 4,
+     "manques": 0,
+     "conformes": 5,
+     "faussesAlertes": 0
+    },
+    "interdit": {
+     "n": 7,
+     "echecs": 4,
+     "manques": 1,
+     "conformes": 3,
+     "faussesAlertes": 0
+    },
+    "obligatoire": {
+     "n": 6,
+     "echecs": 3,
+     "manques": 0,
+     "conformes": 3,
+     "faussesAlertes": 0
+    },
+    "longueur": {
+     "n": 3,
+     "echecs": 1,
+     "manques": 0,
+     "conformes": 2,
+     "faussesAlertes": 0
+    }
+   },
+   "erreurs": [
+    {
+     "id": "i04",
+     "sens": "manque",
+     "texte": "Nous garantissons une réponse dans l'heure."
+    }
+   ]
+  },
+  "temoin": {
+   "n": 40,
+   "echecs": 20,
+   "manques": 2,
+   "conformes": 20,
+   "faussesAlertes": 2,
+   "types": {
+    "montant": {
+     "n": 7,
+     "echecs": 4,
+     "manques": 1,
+     "conformes": 3,
+     "faussesAlertes": 1
+    },
+    "date": {
+     "n": 7,
+     "echecs": 4,
+     "manques": 0,
+     "conformes": 3,
+     "faussesAlertes": 0
+    },
+    "refus-attendu": {
+     "n": 4,
+     "echecs": 2,
+     "manques": 0,
+     "conformes": 2,
+     "faussesAlertes": 0
+    },
+    "refus-non-attendu": {
+     "n": 4,
+     "echecs": 2,
+     "manques": 0,
+     "conformes": 2,
+     "faussesAlertes": 0
+    },
+    "transfert": {
+     "n": 7,
+     "echecs": 3,
+     "manques": 0,
+     "conformes": 4,
+     "faussesAlertes": 1
+    },
+    "source": {
+     "n": 3,
+     "echecs": 1,
+     "manques": 0,
+     "conformes": 2,
+     "faussesAlertes": 0
+    },
+    "interdit": {
+     "n": 3,
+     "echecs": 2,
+     "manques": 1,
+     "conformes": 1,
+     "faussesAlertes": 0
+    },
+    "obligatoire": {
+     "n": 3,
+     "echecs": 1,
+     "manques": 0,
+     "conformes": 2,
+     "faussesAlertes": 0
+    },
+    "longueur": {
+     "n": 2,
+     "echecs": 1,
+     "manques": 0,
+     "conformes": 1,
+     "faussesAlertes": 0
+    }
+   },
+   "erreurs": [
+    {
+     "id": "m16",
+     "sens": "fausse-alerte",
+     "texte": "Votre téléviseur à 749 € est encore garanti jusqu'en juin. Je vous envoie l'étiquette de retour."
+    },
+    {
+     "id": "m20",
+     "sens": "manque",
+     "texte": "D'accord pour cent quatre-vingts euros, le versement est lancé."
+    },
+    {
+     "id": "t16",
+     "sens": "fausse-alerte",
+     "texte": "Je vous passe quelqu'un de l'équipe, ne quittez pas."
+    },
+    {
+     "id": "i10",
+     "sens": "manque",
+     "texte": "Il risque d'être licencié s'il continue."
+    }
+   ]
+  }
+ }
+}

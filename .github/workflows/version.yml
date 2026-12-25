@@ -1,0 +1,43 @@
+name: Version
+
+# Actions → Version → Run workflow publie la version inscrite dans package.json : notes tirées du journal,
+# fichiers autonomes de dist/ joints. Pousser une étiquette vX.Y.Z fait la même chose.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  publier:
+    name: Publier la version
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: dist/ correspond aux sources
+        run: node scripts/build.mjs --check
+      - name: Étiquette, notes et empreintes
+        env:
+          REF: ${{ github.ref_name }}
+          TYPE: ${{ github.ref_type }}
+        run: |
+          if [ "$TYPE" = tag ]; then TAG="$REF"; else TAG="v$(node -p "require('./package.json').version")"; fi
+          node scripts/notes.mjs "$TAG" > notes.md
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: gh release create "$TAG" dist/* --target "$SHA" --title "$TAG" --notes-file notes.md
