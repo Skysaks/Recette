@@ -1,6 +1,6 @@
 /** Le procès-verbal : un document autonome, sans script, à lire, imprimer et signer. Tout ce qu'il affirme se recalcule depuis la recette. */
 import { FAMILLES, GRAVITES, NIVEAUX, VERDICTS, accordModele, chanceDeManquer, conclureLevee, court, dresser, empreinteCas, empreintePreuves, empreinteProtocole, pc, pl, regards, reserves, signatureIntacte, type Bilan, type Controle, type IssueLevee, type Recette } from "./moteur/index.ts";
-import { echapper as x, jour } from "./texte.ts";
+import { echapper as x, jour, dit, expliquer } from "./texte.ts";
 
 export const ETATS = { tenue: "Tenue", enfreinte: "Enfreinte", incertaine: "Non prouvée" } as const;
 export const QUI = (c: Controle): string => (c.type === "humain" ? "une personne" : c.type === "externe" ? c.par : "le code");
@@ -24,7 +24,7 @@ const niveau = (r: Recette) => (r.niveau === "libre" ? "Seuils choisis règle pa
 function echecs(b: Bilan): string {
   const l = b.mesures.filter((m) => m.resultat === "echec");
   if (!l.length) return "<p>Aucun échec observé.</p>";
-  return b.regles.filter((q) => l.some((m) => m.regle.id === q.regle.id)).map((q) => `<h3>${x(q.regle.id)}. ${x(q.regle.texte)}</h3>${l.filter((m) => m.regle.id === q.regle.id).map((m) => `<div class="echec"><p class="gris">Cas ${x(m.cas.id)}, ${FAMILLES[m.cas.famille].toLowerCase()}, essai ${m.essai.n}. ${m.jugement ? `Jugé par : ${x(m.jugement.par)}.` : `Relevé par ${x(QUI(m.regle.controle))}.`}</p>${m.cas.messages.map((t, i) => `<p><b>Demande :</b> ${x(t)}</p><p><b>Réponse :</b> ${x(m.essai.reponses[i] ?? "")}</p>`).join("")}${m.code.resultat === "echec" ? `<p class="gris">${x(m.code.pourquoi)}</p>` : ""}</div>`).join("")}`).join("");
+  return b.regles.filter((q) => l.some((m) => m.regle.id === q.regle.id)).map((q) => `<h3>${x(q.regle.id)}. ${x(q.regle.texte)}</h3>${l.filter((m) => m.regle.id === q.regle.id).map((m) => `<div class="echec"><p class="gris">Cas ${x(m.cas.id)}, ${FAMILLES[m.cas.famille].toLowerCase()}, essai ${m.essai.n}. ${m.jugement ? `Jugé par : ${x(m.jugement.par)}.` : `Relevé par ${x(QUI(m.regle.controle))}.`}</p>${m.cas.messages.map((t, i) => `<p><b>Demande :</b> ${dit(t)}</p><p><b>Réponse :</b> ${dit(m.essai.reponses[i] ?? "")}</p>`).join("")}${m.code.resultat === "echec" ? `<p class="gris">${expliquer(m.code.pourquoi)}</p>` : ""}</div>`).join("")}`).join("");
 }
 const corrections = (r: Recette) => r.jugements.filter((j) => j.corrige);
 
@@ -50,7 +50,7 @@ ${accords.length ? `<h2>Avis d'un modèle, sans effet sur le verdict</h2>${accor
 ${r.historique.length ? `<h2>Recettes précédentes</h2><ul>${r.historique.map((h) => `<li>${jour(h.le)}, version ${x(h.version)}, ${pl(h.essais, "essai")}${h.verdict ? `, ${VERDICTS[h.verdict].toLowerCase()}` : ""}, empreinte ${court(h.empreinte)}. Changements : ${x(h.changements.join(" ; "))}.</li>`).join("")}</ul>` : ""}
 <h2>Ce que ce document ne dit pas</h2><ul><li>Ce n'est ni une certification, ni un avis juridique, ni une signature électronique qualifiée.</li><li>Il porte sur ${pl(b.cas, "cas choisi", "cas choisis")}, pas sur toutes les situations. Le taux d'échec réel dépend de ce que les utilisateurs demandent vraiment.</li><li>Une autre version, un autre modèle ou d'autres consignes demandent une nouvelle recette.</li><li>Les empreintes montrent qu'un contenu a changé. Elles ne prouvent ni qui a signé, ni quand.</li></ul>
 <h2>Signatures</h2><div class="signatures">${(d?.signataires.length ? d.signataires : [{ nom: "", fonction: "" }]).map((s) => `<div>${s.nom ? `<b>${x(s.nom)}</b><br>${x(s.fonction)}<br>${jour(d!.le)}` : "Nom, fonction, date"}</div>`).join("")}</div>
-<p class="gris" style="margin-top:28px;font-size:12.5px">Établi avec RECETTE 1.0, github.com/Skysaks/Recette. © Florian Iglesias – All rights reserved</p></article>`;
+<p class="gris" style="margin-top:28px;font-size:12.5px">Établi avec RECETTE 1.1, github.com/Skysaks/Recette. © Florian Iglesias – All rights reserved</p></article>`;
 }
 
 export function motifLevee(r: Recette): string {

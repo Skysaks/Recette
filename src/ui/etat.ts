@@ -1,5 +1,11 @@
 import * as M from "../moteur/index.ts";
-import { JEUX, exemple, jeu, recetteDe, simuler } from "../jeux/index.ts";
+import { JEUX, exemple, jeu, recetteDe, simuler, type Jeu } from "../jeux/index.ts";
+import anglais from "../langues/en.json" with { type: "json" };
+import { changerContenu, installerLangue, langue } from "./langue.ts";
+
+installerLangue(anglais);
+/** Titre, agent et règles d'un jeu dans la langue de l'écran. Les échanges restent en français : c'est la langue que les vérifications lisent. */
+export const fournir = (j: Jeu): Jeu => ({ ...j, ...changerContenu({ titre: j.titre, resume: j.resume, agent: j.agent, regles: j.regles, versions: j.versions }, langue(), Object.keys(anglais), ["id", "controle", "gravite", "portee", "echecs", "avisContraires", "version"]) });
 
 const CLE = "recette/v1", CLE_DOSSIERS = "recette/dossiers", CLE_NOM = "recette/nom", MAX_DOSSIERS = 30, HISTORIQUE = 40;
 export type Onglet = "accueil" | "decrire" | "eprouver" | "juger" | "decider" | "preuves" | "comparer";
@@ -77,9 +83,9 @@ export function ouvrir(recette: M.Recette, id = nouvelId(), onglet?: Onglet): vo
 }
 export const ouvrirExemple = (j: string, v: string): void => {
   const x = jeu(j)!, w = x.versions.find((q) => q.id === v)!;
-  ouvrir(exemple(x, w, "2026-12-21T09:30:00.000Z"), `${j}:${v}`, "decider");
+  ouvrir(exemple(fournir(x), fournir(x).versions.find((q) => q.id === w.id)!, "2026-12-21T09:30:00.000Z"), `${j}:${v}`, "decider");
 };
-export const ouvrirJeu = (j: string): void => ouvrir({ ...recetteDe(jeu(j)!) });
+export const ouvrirJeu = (j: string): void => ouvrir({ ...recetteDe(fournir(jeu(j)!)) });
 export const pageBlanche = (): void => ouvrir(vide(), undefined, "decrire");
 export function reprendre(id: string): void { const d = dossiers().find((q) => q.id === id); if (d) ouvrir(M.lireRecette(d.recette), id); }
 export function supprimer(id: string): void {

@@ -3,6 +3,7 @@ import { JEUX, exemple, jeu } from "../jeux/index.ts";
 import { CSS_PV, documentPv, proces } from "../pv.ts";
 import { jour, nomFichier } from "../texte.ts";
 import { installerAide } from "./affichage.ts";
+import { traduireDocument, traduireNom } from "./langue.ts";
 import { installerPalette, type Commande } from "./palette.ts";
 import { $, rendre, x } from "./dom.ts";
 import { I } from "./icones.ts";
@@ -52,8 +53,8 @@ const poserFocus = (s: string) => document.querySelector<HTMLElement>(s)?.focus(
 
 /* ---------- Fichiers ---------- */
 function telecharger(nom: string, contenu: string, type: string): void {
-  const u = URL.createObjectURL(new Blob([contenu], { type })), a = document.createElement("a");
-  a.href = u; a.download = nom;
+  const u = URL.createObjectURL(new Blob([type === "text/html" ? traduireDocument(contenu) : contenu], { type })), a = document.createElement("a");
+  a.href = u; a.download = traduireNom(nom);
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(u), 10_000);
 }
@@ -115,7 +116,7 @@ async function enregistrerReponse(texte: string): Promise<void> {
 
 /* ---------- Procès-verbal ---------- */
 function voirPv(): void { $("#document").innerHTML = proces(etat.recette); pv.showModal(); $("#document").scrollTop = 0; poserFocus("#titre-pv"); }
-function imprimer(): void { $("#impression").innerHTML = proces(etat.recette); print(); }
+function imprimer(): void { $("#impression").innerHTML = proces(etat.recette); queueMicrotask(() => print()); } // laisse la traduction se faire
 function signer(): void {
   const v = (s: string) => (document.querySelector<HTMLInputElement>(s)?.value ?? "").trim(), b = E.bilan(), alerte = $("#signe-alerte");
   const refuser = (t: string, s: string) => { alerte.textContent = t; alerte.hidden = false; $<HTMLInputElement>(s).focus(); };
@@ -180,7 +181,7 @@ const ACTIONS: Record<string, (v: string) => void> = {
   "imprimer-pv": () => imprimer(),
   "telecharger-pv": () => telecharger(`proces-verbal-${base()}.html`, documentPv(etat.recette), "text/html"),
   lever: () => tenter(() => { const r = M.preparerLevee(etat.recette, $<HTMLInputElement>("#version-levee").value.trim() || etat.recette.agent.version); E.ouvrir({ ...r, titre: `${etat.recette.titre.replace(/, version .*/, "")}, levée` }, undefined, "eprouver"); aller("eprouver"); }),
-  "comparer-exemple": (v) => { const [j, q] = v.split(":"), k = jeu(j!)!; etat.comparee = exemple(k, k.versions.find((z) => z.id === q)!, E.maintenant()); aller("comparer"); },
+  "comparer-exemple": (v) => { const [j, q] = v.split(":"), k = E.fournir(jeu(j!)!); etat.comparee = exemple(k, k.versions.find((z) => z.id === q)!, E.maintenant()); aller("comparer"); },
   "comparer-dossier": (v) => tenter(() => { etat.comparee = M.lireRecette(E.dossiers().find((d) => d.id === v)!.recette); aller("comparer"); }),
   "comparer-fichier": () => { attente = "comparer"; fichier.click(); },
 };
@@ -261,6 +262,11 @@ document.addEventListener("change", (e) => {
 });
 
 /* ---------- Aide, recherche, départ ---------- */
+// Un exemple jamais modifié est rouvert dans l'autre langue ; une vraie recette ne change pas, sinon ses empreintes ne correspondraient plus.
+addEventListener("langue", () => {
+  const [j, v] = etat.id.split(":"), { onglet: o, filtre, place, cas } = etat;
+  if (E.estExemple() && !E.peutAnnuler() && !etat.comparee) { E.ouvrirExemple(j!, v!); Object.assign(etat, { filtre, place, cas }); aller(o); } else E.prevenir();
+});
 installerAide({
   etapes: [["Décrire", "L'agent, sa version, ce qu'il doit respecter, et combien d'échecs vous tolérez. Ce choix se verrouille avant le premier essai."], ["Éprouver", "Collez ses réponses aux cas proposés, importez des conversations, ou lancez la ligne de commande."], ["Juger", "Le code vérifie ce qu'il peut. Vous tranchez le reste, réponse par réponse."], ["Décider", "Le verdict s'appuie sur le pire cas plausible. Vous signez, ou vous ajoutez les cas qui manquent."]],
   mots: {

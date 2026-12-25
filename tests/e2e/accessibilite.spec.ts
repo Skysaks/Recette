@@ -2,12 +2,13 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { controlerPages, parcourirAuClavier } from "./a11y.mjs";
+import { controlerAnglais } from "./anglais.mjs";
 
 const ACCUEIL = new URL("../../dist/recette.html", import.meta.url).href, EXEMPLE = `${ACCUEIL}#exemple`, de = (v: string) => `${ACCUEIL}#exemple=service-client:${v}`;
 const onglet = (v: string) => (p: Page) => p.click(`#onglet-${v}`);
 const signer = async (p: Page) => { await p.fill("#resp-RES-1", "Camille Roux"); await p.fill("#resp-RES-2", "Sacha Morel"); await p.fill("#signe-nom", "Camille Roux"); await p.click("[data-a=signer]"); };
 
-controlerPages({
+const ETATS: Parameters<typeof controlerPages>[0] = {
   "accueil": { url: ACCUEIL },
   "décrire, jeu prêt": { url: ACCUEIL, faire: async (p: Page) => { await p.click("[data-v=rendez-vous]"); await p.click("#regle-R1 summary"); await p.click("#regle-R3 summary"); await p.click("#famille-limite summary"); await p.click("#cas-L1 summary"); } },
   "décrire, verrouillé": { url: EXEMPLE, faire: onglet("decrire") },
@@ -18,7 +19,7 @@ controlerPages({
   "juger, échecs du code": { url: EXEMPLE, faire: async (p: Page) => { await onglet("juger")(p); await p.click("[data-v=signalees]"); } },
   "verdict, preuves insuffisantes": { url: EXEMPLE, faire: (p: Page) => p.click("#b-R1 summary") },
   "verdict, refus": { url: de("v1") },
-  "verdict, réserves": { url: de("v3"), faire: async (p: Page) => { await p.click("#d-conditions summary"); await p.click("[data-a=signer]"); } },
+  "verdict, réserves": { sansRetour: true, url: de("v3"), faire: async (p: Page) => { await p.click("#d-conditions summary"); await p.click("[data-a=signer]"); } },
   "verdict, mise en service": { url: de("v4") },
   "signé": { url: de("v3"), faire: signer },
   "procès-verbal": { url: de("v3"), faire: async (p: Page) => { await signer(p); await p.click("[data-a=voir-pv]"); } },
@@ -34,7 +35,9 @@ controlerPages({
     const [d] = await Promise.all([p.waitForEvent("download"), p.click("[data-a=telecharger-pv]")]);
     await p.setContent(readFileSync(await d.path(), "utf8").replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, "")); // axe s'injecte ; la CSP a son propre test
   } },
-});
+};
+controlerPages(ETATS);
+controlerAnglais(ETATS);
 
 test("au clavier seul : ouvrir un jeu, répondre à une question, juger, voir le verdict", async ({ page }) => {
   await page.goto(ACCUEIL);

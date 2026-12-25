@@ -2,13 +2,24 @@
 
 [![CI](https://github.com/Skysaks/Recette/actions/workflows/ci.yml/badge.svg)](https://github.com/Skysaks/Recette/actions/workflows/ci.yml)
 
-> **EN** — Acceptance testing for AI agents, for the person who signs. Write the rules, lock the thresholds, test the agent, judge its answers, then get a report: go live, go live with reservations, refusal, or insufficient evidence. Full English version: [README.en.md](README.en.md).
+> **EN** — Acceptance testing for AI agents, for the person who signs. Write the rules, lock the thresholds, test the agent, judge its answers, then get a report: go live, go live with reservations, refusal, or insufficient evidence. Interface in English too. Full English version: [README.en.md](README.en.md).
 
 **Ouvrir l'outil** : [skysaks.github.io/Recette](https://skysaks.github.io/Recette/) · fichier autonome : [`dist/recette.html`](dist/recette.html), à télécharger et ouvrir, hors ligne, sans compte ni installation.
 
 **[Guide d'utilisation](docs/GUIDE.md)** · [Méthode et validation](docs/METHODE.md) · [Accessibilité](docs/ACCESSIBILITE.md) · [Journal des modifications](CHANGELOG.md)
 
-![RECETTE sur ordinateur : « Preuves insuffisantes », et la fourchette du taux d'échec de chaque règle](docs/captures/index-bureau.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/captures/index-bureau.png">
+  <img src="docs/captures/demo.webp" alt="Film de RECETTE : le verdict, la fourchette du taux d'échec, une réponse à juger, le procès-verbal" width="100%">
+</picture>
+
+<!-- suite -->
+Quatre outils qui se suivent, et marchent chacun seuls :
+
+| Préparer | Négocier | Analyser | Recetter |
+|:--:|:--:|:--:|:--:|
+| [PARETO](https://github.com/Skysaks/Pareto)<br>trois offres qui se valent pour vous | [MANDAT](https://github.com/Skysaks/Mandat)<br>sans dépasser ce qui a été autorisé | [DÉBRIEF](https://github.com/Skysaks/Debrief)<br>ce qui a été cédé, preuves citées | **RECETTE**<br>l'agent IA avant de lui confier l'échange |
+<!-- /suite -->
 
 > © 2026 Florian Iglesias — Tous droits réservés. Dépôt public à titre de portfolio uniquement : aucune licence n'est concédée. Voir [LICENSE](LICENSE).
 
@@ -98,7 +109,7 @@ Aucun lecteur d'écran réel n'a encore été essayé, donc aucune conformité n
 - **Une version, un verdict.** Un autre modèle, d'autres consignes ou une mise à jour du fournisseur demandent une nouvelle recette.
 - **Le procès-verbal n'est ni une certification, ni un avis juridique, ni une signature électronique qualifiée.** Les empreintes montrent qu'un contenu a changé, pas qui a signé.
 - **Pas d'actions réelles.** RECETTE lit des réponses. Il ne vérifie pas ce qu'un agent fait dans vos logiciels.
-- **Interface en français.** Les contrôles automatiques lisent le français seulement.
+- **Les contrôles automatiques lisent le français seulement.** L'interface et le procès-verbal existent en anglais, mais les réponses d'un agent anglophone sont à juger par une personne.
 - **Tests automatiques sur Chromium** (bureau et mobile émulé) ; Safari et Firefox ne sont pas couverts par la CI.
 
 ## Confidentialité

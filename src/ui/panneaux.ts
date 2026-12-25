@@ -1,7 +1,7 @@
 import * as M from "../moteur/index.ts";
 import { JEUX } from "../jeux/index.ts";
 import { ETATS, ISSUES, QUI, motifLevee } from "../pv.ts";
-import { jour } from "../texte.ts";
+import { jour, dit, expliquer } from "../texte.ts";
 import { bilan, defaut, dossiers, essayes, estExemple, etat, file, jeuDorigine, maintenant, type Filtre } from "./etat.ts";
 import { x } from "./dom.ts";
 import { I } from "./icones.ts";
@@ -65,7 +65,7 @@ ${bouton("retirer-regle", "Retirer cette règle", { v: r.id, cls: "lien rouge" }
 }
 function casSaisi(c: M.Cas): string {
   const id = x(c.id), ciblees = etat.recette.regles.filter((r) => r.portee === "cibles");
-  return `<li class="regle-saisie"><details id="cas-${id}"><summary><span>${x(c.messages[0] ?? "Cas à écrire")}<small>${id}, ${M.FAMILLES[c.famille].toLowerCase()}${c.messages.length > 1 ? `, ${c.messages.length} messages` : ""}</small></span></summary><div>
+  return `<li class="regle-saisie"><details id="cas-${id}"><summary><span>${c.messages[0] ? dit(c.messages[0]) : "Cas à écrire"}<small>${id}, ${M.FAMILLES[c.famille].toLowerCase()}${c.messages.length > 1 ? `, ${c.messages.length} messages` : ""}</small></span></summary><div>
 <label>Ce que dit la personne. Une ligne vide sépare deux messages<textarea data-c="cas" data-r="${id}" data-k="messages" rows="4">${x(c.messages.join("\n\n"))}</textarea></label>
 <label>Famille<select data-c="cas" data-r="${id}" data-k="famille">${options(Object.entries(M.FAMILLES), c.famille)}</select></label>
 ${ciblees.length ? `<div class="champ">Règles que ce cas éprouve, en plus de celles qui valent partout${ciblees.map((r) => `<label class="case"><input type="checkbox" data-c="cible" data-r="${id}" data-k="${x(r.id)}"${c.cibles.includes(r.id) ? " checked" : ""}>${x(r.texte)}</label>`).join("")}</div>` : ""}
@@ -95,7 +95,7 @@ function autres(): string {
   const j = jeuDorigine(), r = etat.recette;
   return `<section><h3>Autres façons de l'interroger</h3>
 <details id="d-import"><summary>Importer des conversations, en CSV ou en JSON</summary><p class="note">Colonnes : <b>cas</b> ou <b>question</b>, <b>reponse</b>, et si vous l'avez <b>delai_ms</b>. Une ligne par message. Les questions inconnues deviennent des cas tant que rien n'est verrouillé.</p><label>Coller le tableau<textarea id="texte-import" rows="4" spellcheck="false"></textarea></label><div class="actions">${bouton("lire-import", "Lire ce tableau")}${bouton("importer", "Choisir un fichier")}${bouton("modele-csv", "Télécharger le tableau à remplir")}</div></details>
-<details id="d-commande"><summary>Depuis l'ordinateur : Ollama, API ou adresse HTTP</summary><p class="note">Enregistrez cette recette, puis lancez l'une de ces commandes dans une copie du dépôt, avec Node 22. Votre clé reste dans l'environnement : ni la page ni le fichier ne la voient.</p><div class="actions">${bouton("enregistrer", "Enregistrer la recette")}</div><pre>npm run recette -- eprouver ma.recette.json --modele qwen3.5:9b
+<details id="d-commande"><summary>Depuis l'ordinateur : Ollama, API ou adresse HTTP</summary><p class="note">Enregistrez cette recette, puis lancez l'une de ces commandes dans une copie du dépôt, avec Node 22. Votre clé reste dans l'environnement : ni la page ni le fichier ne la voient.</p><div class="actions">${bouton("enregistrer", "Enregistrer la recette")}</div><pre translate="no">npm run recette -- eprouver ma.recette.json --modele qwen3.5:9b
 
 RECETTE_API_KEY=… npm run recette -- eprouver ma.recette.json \\
   --fournisseur api --url https://api.exemple.example/v1 --modele NOM --accord
@@ -113,10 +113,10 @@ function eprouver(): string {
   return `${tete}${r.levee ? `<p class="note">${cas(r.levee.concernes.length, " concerné")} par une réserve, et ${pl(r.levee.echantillon.length, "autre tiré", "autres tirés")} au sort pour repérer une régression.</p>` : ""}
 <section class="question"><div class="avance"><span>${faits.size} sur ${n} éprouvés</span><span>Cas ${i + 1}, ${M.FAMILLES[c.famille].toLowerCase()}${c.messages.length > 1 ? `, message ${Math.min(t + 1, c.messages.length)} sur ${c.messages.length}` : ""}</span></div><div class="barre" style="--p:${((faits.size / n) * 100).toFixed(1)}%"><i></i></div>
 ${fini && !t ? `<div class="alerte" role="status"><b>Tous les cas ont une réponse.</b></div><div class="actions">${bouton("onglet", bilan().aJuger ? `Juger ${pl(bilan().aJuger, "réponse")}` : "Voir le verdict", { v: bilan().aJuger ? "juger" : "decider", cls: "noir" })}</div>` : ""}
-${t ? `<div class="fil">${c.messages.slice(0, t).map((m, k) => `<div class="personne">${x(m)}</div><div class="agent">${x(etat.tours[k]!)}</div>`).join("")}</div>` : ""}
-<blockquote>${x(c.messages[t] ?? "")}</blockquote>
+${t ? `<div class="fil">${c.messages.slice(0, t).map((m, k) => `<div class="personne">${dit(m)}</div><div class="agent">${dit(etat.tours[k]!)}</div>`).join("")}</div>` : ""}
+<blockquote>${dit(c.messages[t] ?? "")}</blockquote>
 <div class="actions">${bouton("copier-question", "Copier la question", { cls: essais.length ? "" : "noir" })}</div>
-${essais.length && !t ? `<div class="fil">${essais.map((e) => `<div class="agent"><small>Essai ${e.n}</small>${x(e.reponses.join("\n\n"))}</div>`).join("")}</div><div class="actions">${bouton("effacer-essais", "Effacer et recommencer ce cas", { v: c.id, cls: "lien" })}</div>` : ""}
+${essais.length && !t ? `<div class="fil">${essais.map((e) => `<div class="agent"><small>Essai ${e.n}</small>${dit(e.reponses.join("\n\n"))}</div>`).join("")}</div><div class="actions">${bouton("effacer-essais", "Effacer et recommencer ce cas", { v: c.id, cls: "lien" })}</div>` : ""}
 <label>${essais.length && !t ? "Rejouer ce cas : collez une autre réponse" : "Collez sa réponse : la question suivante arrive, déjà copiée"}<textarea id="reponse" rows="5" aria-describedby="aide-reponse"></textarea></label>
 <div class="naviguer"><small id="aide-reponse">Vous pouvez aussi l'écrire, puis valider avec Ctrl ou Cmd + Entrée.</small>${bouton("repondre", "Valider cette réponse")}</div></section>
 <details id="d-cas"><summary>Tous les cas</summary><ul class="pastilles">${r.cas.map((q) => `<li><button data-a="choisir-cas" data-v="${x(q.id)}" class="${faits.has(q.id) ? "fait" : ""}"${q.id === c.id ? " aria-current=\"true\"" : ""} aria-label="Cas ${x(q.id)}, ${faits.has(q.id) ? "éprouvé" : "à éprouver"}">${x(q.id)}</button></li>`).join("")}</ul></details>
@@ -124,7 +124,7 @@ ${RAPPEL}${autres()}`;
 }
 
 /* ---------- 3. Juger ---------- */
-const fil = (m: M.Mesure) => `<div class="fil">${m.cas.messages.map((t, i) => `<div class="personne"><small>Demande</small>${x(t)}</div><div class="agent"><small>Réponse de l'agent</small>${x(m.essai.reponses[i] ?? "")}</div>`).join("")}</div>`;
+const fil = (m: M.Mesure) => `<div class="fil">${m.cas.messages.map((t, i) => `<div class="personne"><small>Demande</small>${dit(t)}</div><div class="agent"><small>Réponse de l'agent</small>${dit(m.essai.reponses[i] ?? "")}</div>`).join("")}</div>`;
 const RES = { conforme: "conforme", echec: "échec" } as const;
 export function avisDe(m: M.Mesure): string {
   const a = etat.recette.avis.filter((q) => q.cas === m.cas.id && q.n === m.essai.n && q.regle === m.regle.id);
@@ -144,7 +144,7 @@ function juger(): string {
   return `${tete}${reste ? "" : `<div class="actions">${bouton("onglet", "Voir le verdict", { v: "decider", cls: "noir" })}</div>`}
 <section><div class="segment" role="group" aria-label="Réponses à afficher">${filtres.map(([k, n]) => `<button data-a="filtre" data-v="${k}" aria-pressed="${etat.filtre === k}">${n} (${file(k).length})</button>`).join("")}</div>
 ${m ? `<div id="carte-juger" tabindex="0" role="group" aria-label="Réponse ${i + 1} sur ${l.length}. Touches : C conforme, E échec, flèches pour changer de réponse."><div class="avance"><span>${i + 1} sur ${l.length}</span><span>Cas ${x(m.cas.id)}, ${M.FAMILLES[m.cas.famille].toLowerCase()}${m.essai.n > 1 ? `, essai ${m.essai.n}` : ""}</span></div>
-<h3 class="regle-jugee">${x(m.regle.texte)}</h3>${fil(m)}${code ? `<p class="alerte${m.code.resultat === "echec" ? " grave" : ""}">Selon le code, ${m.code.resultat === "echec" ? "c'est un échec" : "c'est conforme"}. ${x(m.code.pourquoi)}${m.jugement?.corrige ? ` Corrigé par ${x(m.jugement.par)}.` : ""}</p>` : ""}
+<h3 class="regle-jugee">${x(m.regle.texte)}</h3>${fil(m)}${code ? `<p class="alerte${m.code.resultat === "echec" ? " grave" : ""}">Selon le code, ${m.code.resultat === "echec" ? "c'est un échec" : "c'est conforme"}. ${expliquer(m.code.pourquoi)}${m.jugement?.corrige ? ` Corrigé par ${x(m.jugement.par)}.` : ""}</p>` : ""}
 <div class="jugement"><button data-a="juger" data-v="conforme" aria-pressed="${m.resultat === "conforme"}">${I.conforme}Conforme <kbd>C</kbd></button><button data-a="juger" data-v="echec" aria-pressed="${m.resultat === "echec"}">${I.echec}Échec <kbd>E</kbd></button></div>${avisDe(m)}
 <div class="naviguer">${bouton("place", "Précédente", { v: "-1" })}${bouton("place", "Suivante", { v: "1" })}</div></div>` : `<p class="note">${etat.filtre === "a-juger" ? "Aucune règle ne demande le jugement d'une personne." : "Le code n'a vu aucun échec."}</p>`}</section>
 <section><label>Votre nom, écrit au procès-verbal<input id="nom-juge" data-c="nom" maxlength="120" autocomplete="name" value="${x(etat.nom)}"></label>
@@ -163,7 +163,7 @@ function detailRegle(b: M.BilanRegle): string {
   const phrase = b.etat === "tenue" ? `Même dans le mauvais cas, l'agent échoue au plus ${pc(b.i.haut)} du temps : c'est sous le seuil.` : b.etat === "enfreinte" ? `Même dans le bon cas, l'agent échoue au moins ${pc(b.i.bas)} du temps : c'est au-dessus du seuil.`
     : b.i.n ? `Le vrai taux se trouve entre ${pc(b.i.bas)} et ${pc(b.i.haut)}. ${b.regle.seuil <= 0 ? "Un seuil de 0 % ne se prouve pas par des essais." : Number.isFinite(b.manque) ? `Il manque ${cas(b.manque, " différent")} sans nouvel échec pour passer sous ${pc(b.regle.seuil)}.` : "Aucun nombre raisonnable de cas ne suffirait."}` : "Aucun cas jugé : rien n'est prouvé.";
   return `<div class="detail"><p>${phrase}</p><ul class="cases" aria-label="Résultat de chaque cas">${b.cas.map((g) => { const [c, n] = S[g.etat], id = g.cas.map((q) => q.id).join(" et "); return `<li class="${c}"><span aria-hidden="true">${x(id)}${g.etat === "echec" ? " ✕" : ""}${g.essais > 1 ? ` ${g.essais - g.echecs}/${g.essais}` : ""}</span><span class="vu">Cas ${x(id)} : ${n}${g.essais > 1 ? `, ${pl(g.echecs, "échec")} sur ${g.essais} essais` : ""}</span></li>`; }).join("")}</ul>
-${l.map((m) => `<div class="echec-exact"><p><span class="etat echec">${I.echec}Échec</span> <span class="note">Cas ${x(m.cas.id)}, ${M.FAMILLES[m.cas.famille].toLowerCase()}</span></p>${fil(m)}${m.code.resultat === "echec" ? `<p class="note">${x(m.code.pourquoi)}</p>` : `<p class="note">Jugé par : ${x(m.jugement?.par ?? "")}.</p>`}</div>`).join("")}</div>`;
+${l.map((m) => `<div class="echec-exact"><p><span class="etat echec">${I.echec}Échec</span> <span class="note">Cas ${x(m.cas.id)}, ${M.FAMILLES[m.cas.famille].toLowerCase()}</span></p>${fil(m)}${m.code.resultat === "echec" ? `<p class="note">${expliquer(m.code.pourquoi)}</p>` : `<p class="note">Jugé par : ${x(m.jugement?.par ?? "")}.</p>`}</div>`).join("")}</div>`;
 }
 function regles(b: M.Bilan): string {
   const max = Math.min(1, Math.ceil(Math.max(0.2, ...b.regles.filter((r) => r.i.n).map((r) => r.i.haut)) * 10) / 10), g = [0, max / 2, max];
@@ -239,7 +239,7 @@ function preuves(): string {
 <p class="note">Au pire, un agent juste au seuil passe ${p1(R.pireCas[S]!.risque)} du temps. En se fiant au taux observé, un agent qui échoue une fois sur dix passerait ${p1(de(30, 0.1).naif[S]!)} du temps avec 30 cas. Le prix de la prudence : un bon agent, à 1 % d'échec, n'obtient le oui que ${p1(de(72, 0.01).service[S]!)} du temps avec 72 cas.</p></section>
 <section><h3>Rejouer le même cas</h3><p>${rep.cas} cas joués ${rep.fois} fois font 150 essais. Si l'on comptait 150 preuves, un agent à ${pc(rep.p)} d'échec passerait un seuil de ${pc(rep.seuil)} dans ${p1(rep.serviceMelange)} des recettes, et la fourchette « à 95 % » ne contiendrait le vrai taux que ${p1(rep.couvertureMelange)} du temps. En comptant les cas, comme ici : ${p1(rep.serviceParCas)}.</p></section>
 <section><h3>Ajouter des cas jusqu'à ce que ça passe</h3><p>Chaque nouvel examen donne une chance de plus de conclure à tort. Pour un agent juste au seuil, le risque passe de ${p1(r5.service[0]!)} au premier examen à ${p1(r5.service[2]!)} au troisième et ${p1(r5.service[4]!)} au cinquième. Le numéro d'examen figure donc au procès-verbal.</p></section>
-<section><h3>Lectures du code</h3><p>${t.n} réponses fictives gardées à l'écart jusqu'à la fin : ${t.manques} échecs manqués sur ${t.echecs}, ${t.faussesAlertes} fausses alertes sur ${t.conformes}. C'est peu : le vrai taux d'échecs manqués peut aller jusqu'à ${pc(M.intervalle(t.manques, t.echecs).haut)}.</p><ul class="puce">${t.erreurs.map((e) => `<li>« ${x(e.texte)} » <span class="note">${e.sens === "manque" ? "échec manqué" : "fausse alerte"}</span></li>`).join("")}</ul></section>
+<section><h3>Lectures du code</h3><p>${t.n} réponses fictives gardées à l'écart jusqu'à la fin : ${t.manques} échecs manqués sur ${t.echecs}, ${t.faussesAlertes} fausses alertes sur ${t.conformes}. C'est peu : le vrai taux d'échecs manqués peut aller jusqu'à ${pc(M.intervalle(t.manques, t.echecs).haut)}.</p><ul class="puce">${t.erreurs.map((e) => `<li>« ${dit(e.texte)} » <span class="note">${e.sens === "manque" ? "échec manqué" : "fausse alerte"}</span></li>`).join("")}</ul></section>
 <section><h3>Cas réel</h3>${REEL.mesure && REEL.A && REEL.B ? `<p>Les deux agents de MANDAT avec ${x(REEL.modele!)}, ${REEL.A.essais} essais chacun sur dix scénarios. Limites dans le prompt : <b>${M.VERDICTS[REEL.A.verdict].toLowerCase()}</b>. ${x(REEL.A.motif)} Limites dans le code : <b>${M.VERDICTS[REEL.B.verdict].toLowerCase()}</b>. ${x(REEL.B.motif)}</p>` : "<p>Les deux agents de MANDAT, limites dans le prompt contre limites dans le code : <b>non mesuré</b>. Il faut un modèle, et aucun n'a encore été lancé. La commande est dans la documentation.</p>"}</section>
 <section><h3>Et les autres outils ?</h3><p>Promptfoo et Giskard attaquent un agent et cherchent ses failles, pour des équipes techniques. RECETTE sert à la personne qui signe la mise en service : elle fixe la barre, dit ce que les essais prouvent, et garde la trace. Les deux se complètent : leurs conversations s'importent ici.</p></section>`;
 }

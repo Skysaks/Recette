@@ -1,5 +1,7 @@
 # Guide d'utilisation
 
+English version: [GUIDE.en.md](GUIDE.en.md). L'outil existe en français et en anglais : bouton **EN** en haut, ou dans **Aa** sur téléphone.
+
 Quatre étapes, dans l'ordre des onglets. Rien n'est envoyé : tout reste dans votre navigateur.
 
 - [Voir un exemple](#voir-un-exemple)

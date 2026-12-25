@@ -2,13 +2,24 @@
 
 [![CI](https://github.com/Skysaks/Recette/actions/workflows/ci.yml/badge.svg)](https://github.com/Skysaks/Recette/actions/workflows/ci.yml)
 
-> Version française : [README.md](README.md). The interface is in French. "Recette" is the French term for acceptance testing before go-live.
+> Version française : [README.md](README.md). Interface in English and French, following your browser, report included. "Recette" is the French term for acceptance testing before go-live.
 
-**Open the tool**: [skysaks.github.io/Recette](https://skysaks.github.io/Recette/) · standalone file: [`dist/recette.html`](dist/recette.html), download and open, offline, no account or install.
+**Open the tool**: [skysaks.github.io/Recette](https://skysaks.github.io/Recette/?lang=en) · standalone file: [`dist/recette.html`](dist/recette.html), download and open, offline, no account or install.
 
-**[User guide](docs/GUIDE.md)** (French) · [Method and validation](docs/METHOD.en.md) · [Changelog](CHANGELOG.md) and [accessibility](docs/ACCESSIBILITE.md) (French)
+**[User guide](docs/GUIDE.en.md)** · [Method and validation](docs/METHOD.en.md) · [Changelog](CHANGELOG.md) and [accessibility](docs/ACCESSIBILITE.md) (French)
 
-![RECETTE on desktop: "Insufficient evidence", and the failure-rate interval of each rule](docs/captures/index-bureau.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/captures/index-bureau-en.png">
+  <img src="docs/captures/demo-en.webp" alt="RECETTE in action: the verdict, the failure-rate range, an answer to judge, the report" width="100%">
+</picture>
+
+<!-- suite -->
+Four tools that follow each other, and each work on their own:
+
+| Prepare | Negotiate | Analyse | Accept |
+|:--:|:--:|:--:|:--:|
+| [PARETO](https://github.com/Skysaks/Pareto/blob/main/README.en.md)<br>three offers worth the same to you | [MANDAT](https://github.com/Skysaks/Mandat/blob/main/README.en.md)<br>without exceeding what was authorised | [DÉBRIEF](https://github.com/Skysaks/Debrief/blob/main/README.en.md)<br>what was conceded, with quotes | **RECETTE**<br>the AI agent before trusting it with the exchange |
+<!-- /suite -->
 
 > © 2026 Florian Iglesias — All rights reserved. Public for portfolio purposes only: no licence is granted. See [LICENSE](LICENSE).
 
@@ -29,11 +40,11 @@ A supplier delivers an AI agent. The demo goes well. Someone still has to sign t
 
 | Judging, answer by answer | The report |
 |---|---|
-| ![An agent's answer and two buttons: compliant or failure](docs/captures/juger.png) | ![The report: verdict, scope, evidence and fingerprints](docs/captures/proces-verbal.png) |
+| ![An agent's answer and two buttons: compliant or failure](docs/captures/juger-en.png) | ![The report: verdict, scope, evidence and fingerprints](docs/captures/proces-verbal-en.png) |
 
 ## Start in five minutes
 
-1. **Open [RECETTE](https://skysaks.github.io/Recette/)** and look at a finished example: one click shows the verdict.
+1. **Open [RECETTE](https://skysaks.github.io/Recette/?lang=en)** and look at a finished example: one click shows the verdict.
 2. **Pick a set** close to your agent: customer service, appointments, human resources. Adapt rules and thresholds.
 3. **Copy the first question** into your chatbot, paste its answer. The next question comes up, already copied.
 4. **Judge** what code cannot check: C for compliant, E for failure.
@@ -55,7 +66,7 @@ Before testing an online agent, get its owner's consent, space out the questions
 
 | Comparing two versions | After signature | Phone |
 |---|---|---|
-| ![One rule improves, four stay within noise](docs/captures/comparer.png) | ![The stamp, the reservations and their owners](docs/captures/signe.png) | <img src="docs/captures/index-mobile.png" alt="RECETTE on a phone" width="200"> |
+| ![One rule improves, four stay within noise](docs/captures/comparer-en.png) | ![The stamp, the reservations and their owners](docs/captures/signe-en.png) | <img src="docs/captures/index-mobile-en.png" alt="RECETTE on a phone" width="200"> |
 
 ## What the method is worth
 
@@ -96,7 +107,7 @@ No real screen reader has been tried yet, so no conformance is claimed. Details 
 - **One version, one verdict.** Another model, other instructions or a supplier update call for a new test.
 - **The report is not a certification, legal advice or a qualified electronic signature.** Fingerprints show that content changed, not who signed.
 - **No real actions.** RECETTE reads answers. It does not check what an agent does inside your software.
-- **French only.** The interface and the automatic checks work in French.
+- **Automatic checks read French only.** The interface and the report exist in English, but an agent that answers in English needs its rules judged by a person. The fictional conversations are in French.
 - **Automated tests run on Chromium** (desktop and emulated mobile); Safari and Firefox are not covered by CI.
 
 ## Privacy

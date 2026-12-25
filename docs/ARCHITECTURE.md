@@ -60,6 +60,16 @@ Le moteur ne connaît ni la page, ni le réseau, ni l'heure : la date lui est do
 
 **La page ne peut joindre personne.** Sa politique de sécurité interdit toute requête. Interroger un agent en ligne passe donc par la ligne de commande, où la clé reste dans l'environnement.
 
+## Deux langues
+
+Le français est la langue des sources. `ui/langue.ts`, identique dans les quatre dépôts, traduit ce qui s'affiche à partir de `src/langues/en.json` : un observateur remplace les textes et les attributs lus par une synthèse vocale au moment où la page change. Le reste du code n'en sait rien.
+
+- **Des clés à trous.** « {} cédés, dont {} sans rien en retour. » couvre tous les montants ; les trous sont traduits à leur tour, les nombres passent au format anglais.
+- **Rien d'oublié.** `scripts/textes.mjs` relève chaque texte visible des sources. `npm run verify` échoue s'il manque une traduction, ou s'il y en a une de trop. Les tests ouvrent ensuite chaque écran en anglais et y cherchent du français.
+- **Une adresse par langue.** `?lang=en` ou `?lang=fr` ; sinon le dernier choix, sinon la langue du navigateur.
+
+Un exemple est rouvert dans l'autre langue. Une recette à soi ne change pas : ses empreintes portent sur son texte. Les échanges restent en français, la langue que lisent les contrôles.
+
 ## Affichage et accessibilité
 
 `ui/ecran.js`, `ui/affichage.ts`, `ui/palette.ts`, `styles/20-affichage.css`, `styles/21-palette.css` et `tests/e2e/a11y.mjs` sont identiques dans les quatre dépôts. Les tailles sont en `rem`, et des classes calculées par `ecran.js` remplacent les requêtes de largeur, pour que le texte agrandi passe lui aussi sur une colonne.
@@ -77,6 +87,7 @@ Ce qui est vérifié, et ce qui ne l'est pas : [ACCESSIBILITE.md](ACCESSIBILITE.
 | `tests/format.test.ts` | aller-retour, fichiers hostiles, imports |
 | `tests/outils.test.ts` | ligne de commande face à un faux serveur : clés, débit, reprise, accord obligatoire |
 | `tests/resultats.test.ts` | chaque chiffre publié vient de `validation/resultats.json` ; les contrôles n'ont pas changé depuis leur mesure |
+| `tests/e2e/anglais.*` | chaque écran en anglais, retour exact au français, fichiers et nombres anglais |
 | `tests/build.test.mjs` | `dist/` à jour, autonome, complet, sans donnée personnelle |
 | `tests/e2e/app.spec.mjs` | ouverture hors ligne, sans erreur ni requête |
 | `tests/e2e/parcours.spec.ts` | copier-coller de 30 cas, signature, modification, levée, imports, cas limites |
