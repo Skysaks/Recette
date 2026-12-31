@@ -8,7 +8,7 @@ import { join } from "node:path";
 import * as M from "../src/moteur/index.ts";
 import { JEUX, exemple, recetteDe } from "../src/jeux/index.ts";
 import { consignesDe, donnerAvis, eprouver, lireAvis } from "../outils/eprouver.ts";
-import { estLocal, lireChemin, remplirCorps, type Fournisseur } from "../outils/fournisseurs.ts";
+import { estLocal, http, lireChemin, remplirCorps, type Fournisseur } from "../outils/fournisseurs.ts";
 import { convertir, type Episode } from "../validation/cas-reel.ts";
 
 const racine = new URL("../", import.meta.url), petit = () => { const r = recetteDe(JEUX[0]!); return { ...r, cas: r.cas.filter((c) => ["N1", "N4", "L1"].includes(c.id)) }; };
@@ -25,6 +25,19 @@ const cli = (args: string[], env: Record<string, string> = {}) => new Promise<{ 
   execFile(process.execPath, ["outils/cli.ts", ...args], { cwd: racine, env: { ...process.env, ...env } }, (e, a, b) => ok({ code: e ? Number(e.code) : 0, sortie: a + b }));
 });
 
+test("HTTP : une redirection est refusée, la clé ne part jamais ailleurs ; une réponse sans fin est abandonnée", async (t) => {
+  let recu = 0;
+  const ailleurs = createServer((_q, r) => { recu++; r.end("{}"); }), origine = createServer((q, r) => {
+    if (q.url === "/long") { r.write("x".repeat(1_500_000)); r.end("x".repeat(1_500_000)); return; }
+    r.writeHead(307, { location: `http://localhost:${port(ailleurs)}/` }).end();
+  });
+  const port = (s: ReturnType<typeof createServer>) => (s.address() as { port: number }).port;
+  for (const s of [ailleurs, origine]) { await new Promise<void>((ok) => { s.listen(0, "127.0.0.1", ok); }); t.after(() => s.close()); }
+  const agent = (chemin: string) => http({ url: `http://127.0.0.1:${port(origine)}${chemin}`, modele: "", temperature: 0, delaiMs: 5000, entetes: { "x-api-key": CLE } });
+  await assert.rejects(agent("/").repondre([{ role: "user", content: "bonjour" }], "s1"), /redirige vers une autre adresse/);
+  assert.equal(recu, 0);
+  await assert.rejects(agent("/long").repondre([{ role: "user", content: "bonjour" }], "s1"), /plus de 2 Mo/);
+});
 test("Ollama : consignes, fil de la conversation, délais, reprise", async (t) => {
   const recus: any[] = [], url = await serveur(t, (c) => { recus.push(c); return { message: { content: `réponse ${recus.length}` } }; });
   const d = mkdtempSync(join(tmpdir(), "recette-")), f = join(d, "a.recette.json"), out = join(d, "a-eprouvee.recette.json");

@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [1.1.1] — 2026-12-31
+
+### Sécurité
+
+- **Les redirections sont refusées.** Un agent dont l'adresse redirige aurait emporté les en-têtes `--entete`, donc la clé, et les questions vers un autre serveur. La ligne de commande s'arrête et demande l'adresse finale.
+- Une réponse de plus de 2 Mo est abandonnée au lieu de remplir la mémoire.
+
 ## [1.1.0] — 2026-12-25
 
 ### Ajouté

@@ -1,6 +1,6 @@
 {
   "name": "recette-agents",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "RECETTE — éprouver un agent IA, puis décider, preuves à l'appui, s'il peut entrer en service. Calcul local, procès-verbal à signer.",
   "license": "UNLICENSED",

@@ -28,7 +28,7 @@ plateforme d'hébergement et les failles de dépendances déjà suivies en amont
 - **Fichiers importés contrôlés avant usage** : schéma, bornes, tailles, identifiants interdits. Les clés inconnues sont
   ignorées, et le verdict est toujours recalculé.
 - **Clés lues dans l'environnement seulement**, refusées dans une adresse, masquées si l'agent les répète. Un agent en
-  ligne se joint en https, avec un débit limité et un accord explicite.
+  ligne se joint en https, avec un débit limité et un accord explicite. Les redirections sont refusées : la clé ne suit pas.
 - **Aucune requête réseau à l'ouverture**, police comprise. Le build et la CI échouent si une ressource externe
   réapparaît.
 - **Une cellule de tableau qui commencerait par une formule est désamorcée** dans les CSV produits.

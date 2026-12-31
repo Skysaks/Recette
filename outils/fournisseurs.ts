@@ -10,9 +10,20 @@ export interface Options { url: string; modele: string; temperature: number; del
 const LOCAL = /^(?:localhost|127(?:\.\d+){3}|\[::1\]|[\w-]+\.local(?:host)?)$/;
 export const estLocal = (url: string): boolean => LOCAL.test(new URL(url).hostname);
 
+/** Une réponse d'agent tient largement dans 2 Mo ; au-delà, l'adresse n'est pas celle d'un agent. */
+const TAILLE_MAX = 2_000_000;
+async function lire(r: Response): Promise<string> {
+  const morceaux: Uint8Array[] = [];
+  let n = 0;
+  for await (const m of (r.body ?? []) as AsyncIterable<Uint8Array>) { n += m.length; if (n > TAILLE_MAX) throw new Error(`${new URL(r.url).host} : réponse de plus de 2 Mo, abandonnée.`); morceaux.push(m); }
+  return Buffer.concat(morceaux).toString("utf8");
+}
+
 async function poster(url: string, corps: unknown, entetes: Record<string, string>, delaiMs: number): Promise<unknown> {
-  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", ...entetes }, body: JSON.stringify(corps), signal: AbortSignal.timeout(delaiMs) });
-  const t = await r.text();
+  // Une redirection emporterait les en-têtes, donc la clé, et les questions vers une adresse que personne n'a choisie : elle est refusée.
+  const r = await fetch(url, { method: "POST", redirect: "manual", headers: { "content-type": "application/json", ...entetes }, body: JSON.stringify(corps), signal: AbortSignal.timeout(delaiMs) });
+  if (r.status >= 300 && r.status < 400) throw new Error(`${new URL(url).host} redirige vers une autre adresse : refusé, pour ne pas y envoyer la clé. Donnez l'adresse finale à --url.`);
+  const t = await lire(r);
   if (!r.ok) throw new Error(`${new URL(url).host} répond ${r.status} : ${t.slice(0, 200)}`);
   try { return JSON.parse(t); } catch { return t; }
 }
